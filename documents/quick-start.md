@@ -181,10 +181,16 @@ See [CV generation](cv-generation.md) for consent renewal, limits and staging ch
 
 ## Frontend dependency security
 
-The 2026-10-26 scheduled security check rejected Next.js 16.3.8, DOMPurify
-3.4.16 and sanitize-html 2.17.7. The frontend now pins Next.js 16.4.3, requires
-sanitize-html >=2.18.1 within major 2, and locks jsPDF's optional DOMPurify
-dependency to 3.4.17. Install with `npm ci` to preserve the reviewed tree.
+Use Node.js 24.x and `npm ci` in both directories. To reproduce the
+`node-dependencies` job, run `npm ci --ignore-scripts` followed by
+`npm audit --audit-level=moderate` first at the repository root and then
+in `frontend/`. Check the failing step before changing Node versions.
+
+Dependabot checks direct and transitive frontend dependencies on Thursdays
+and groups routine lockfile updates into one pull request for review.
+Updates outside the manifest ranges still require separate review, as do
+new advisories against pinned versions. Use `npm explain <package>` to
+identify the parent dependency before changing a version constraint.
 The moderate-severity audit gate remains unchanged; do not bypass it or use
 `npm audit fix --force` without reviewing dependency and runtime changes.
 
