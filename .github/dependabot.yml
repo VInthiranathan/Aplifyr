@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: thursday
+    versioning-strategy: lockfile-only
+    allow:
+      - dependency-type: all
+    groups:
+      frontend-lockfile:
+        applies-to: version-updates
+        patterns:
+          - "*"
